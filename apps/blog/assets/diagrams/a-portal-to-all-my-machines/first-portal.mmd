@@ -1,0 +1,11 @@
+flowchart TB
+  browser(["Browser"]):::me --> access["Cloudflare Access"]:::cf
+  access --> tunnel["Cloudflare Tunnel"]:::cf
+  tunnel --> dash["Portainer, then Arcane<br/>(on the VPS)"]:::vps
+  dash --> docker["Docker on the VPS"]:::vps
+  agent["Arcane agent<br/>on TITAN"]:::home -->|"Tailscale, later on"| dash
+  classDef me fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+  classDef cf fill:#ffe8cc,stroke:#e8590c,color:#1a1a1a
+  classDef vps fill:#d0ebff,stroke:#1971c2,color:#1a1a1a
+  classDef home fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+  classDef net fill:#e5dbff,stroke:#6741d9,color:#1a1a1a

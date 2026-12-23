@@ -1,0 +1,11 @@
+flowchart TB
+  j["Jackett"]:::vps --> q{"Cloudflare<br/>challenge?"}:::cf
+  q -->|no| site["Indexer site"]:::net
+  q -->|"yes, first try"| f["FlareSolverr<br/>timed out from the VPS"]:::me
+  q -->|"yes, second try"| t["TRAWL<br/>got through, mostly"]:::home
+  t --> site
+  classDef me fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+  classDef cf fill:#ffe8cc,stroke:#e8590c,color:#1a1a1a
+  classDef vps fill:#d0ebff,stroke:#1971c2,color:#1a1a1a
+  classDef home fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+  classDef net fill:#e5dbff,stroke:#6741d9,color:#1a1a1a

@@ -837,6 +837,63 @@ body::before {
 	border: 1px solid var(--line);
 }
 
+/* click to enlarge, see mdx-components.tsx */
+.prose .zoom {
+	display: block;
+	max-width: 100%;
+	margin: 1.4em 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+}
+
+.prose .zoom img {
+	margin: 0;
+}
+
+/* full screen; an image taller than the screen scrolls */
+.prose .zoomed:popover-open {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	background: rgb(0 0 0 / 0.9);
+	animation: zoomed-in 140ms ease-out;
+}
+
+.prose .zoomed button {
+	display: flex;
+	flex: 1 0 auto;
+	padding: 2vmin;
+	border: 0;
+	background: none;
+	cursor: zoom-out;
+}
+
+.prose .zoomed img {
+	width: auto;
+	max-width: 100%;
+	margin: auto;
+}
+
+@keyframes zoomed-in {
+	from {
+		opacity: 0;
+	}
+}
+
+:root:has(.zoomed:popover-open) {
+	overflow: hidden;
+}
+
 .prose blockquote {
 	padding: 4px 0 4px 18px;
 	border-left: 3px solid var(--amber);

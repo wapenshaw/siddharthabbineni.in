@@ -1,0 +1,11 @@
+flowchart TB
+  net(["Public internet"]):::me
+  net -->|"SSH, keys only"| ssh["sshd"]:::vps
+  net -->|"any other port"| no["Blocked at the<br/>provider's firewall"]:::cf
+  lan(["Home LAN and tailnet"]):::home -->|private address| svc["Jackett, TRAWL,<br/>Spanner Omni, Tern"]:::vps
+  portal["Portal"]:::vps -->|"outbound tunnel only"| cf["Cloudflare"]:::cf
+  classDef me fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+  classDef cf fill:#ffe8cc,stroke:#e8590c,color:#1a1a1a
+  classDef vps fill:#d0ebff,stroke:#1971c2,color:#1a1a1a
+  classDef home fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+  classDef net fill:#e5dbff,stroke:#6741d9,color:#1a1a1a
