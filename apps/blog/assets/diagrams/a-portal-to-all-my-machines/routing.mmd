@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant PC as TITAN
+  participant R as Main router
+  participant E as ER605 (rigwarl)
+  participant V as VPS
+  PC->>R: packet for a 100.x address
+  Note over R: static route:<br/>100.64.0.0/10 goes to ER605
+  R->>E: forward
+  E->>V: Tailscale (encrypted)
+  V-->>E: reply
+  E-->>PC: straight back over the LAN

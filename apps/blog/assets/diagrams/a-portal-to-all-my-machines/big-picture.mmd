@@ -1,0 +1,14 @@
+flowchart TB
+  you(["Me, on any browser"]):::me -->|HTTPS| access["Cloudflare Access<br/>only my email gets in"]:::cf
+  access --> tunnel["Cloudflare Tunnel"]:::cf
+  tunnel <-->|"the VPS dials out"| termix["Termix portal<br/>(on the VPS)"]:::vps
+  termix -->|SSH| self["The VPS itself"]:::vps
+  termix -->|Tailscale| er["ER605 'rigwarl'<br/>subnet router"]:::net
+  er --> titan["TITAN<br/>Windows"]:::home
+  er --> lanaya["lanaya<br/>Mac"]:::home
+  er --> santa["santa<br/>Fedora"]:::home
+  classDef me fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+  classDef cf fill:#ffe8cc,stroke:#e8590c,color:#1a1a1a
+  classDef vps fill:#d0ebff,stroke:#1971c2,color:#1a1a1a
+  classDef home fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+  classDef net fill:#e5dbff,stroke:#6741d9,color:#1a1a1a
