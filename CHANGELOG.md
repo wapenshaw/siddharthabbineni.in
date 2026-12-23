@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.0.1...v1.1.0) (2026-12-23)
+
+
+### Features
+
+* **blog:** add the access portal post and click-to-enlarge images ([#19](https://github.com/wapenshaw/siddharthabbineni.in/issues/19)) ([c89d724](https://github.com/wapenshaw/siddharthabbineni.in/commit/c89d724041eea2350f2afdc7fee905ede13becd0))
+
 ## [1.0.1](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.0.0...v1.0.1) (2026-11-12)
 
 
