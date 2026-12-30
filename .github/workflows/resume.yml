@@ -1,0 +1,54 @@
+name: Resume
+
+# Builds the resume's PDF from apps/portfolio/public/SA-Resume.tex. A pull request that changes it
+# gets the PDF as a download on the run's page. The portfolio's deploy calls this too and publishes
+# the PDF, so the site never shows an older one than the source.
+on:
+  pull_request:
+    paths:
+      - apps/portfolio/public/SA-Resume.tex
+      - .github/workflows/resume.yml
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      NAME: Siddharth-Abbineni-Resume
+
+    defaults:
+      run:
+        working-directory: apps/portfolio/public
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Cached between runs. A new \usepackage in the source may need its package added here.
+      - name: Install LaTeX
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
+        with:
+          packages: >
+            scheme-basic babel-english charter enumitem etoolbox fancyhdr fontawesome5
+            hyphen-english marvosym preprint psnfss soul titlesec
+
+      # Twice, because LaTeX places the links on the second run
+      - name: Build
+        run: |
+          mkdir -p "$RUNNER_TEMP/resume"
+          for run in 1 2; do
+            pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape \
+              -output-directory="$RUNNER_TEMP/resume" -jobname="$NAME" SA-Resume.tex
+          done
+
+      - name: Keep the PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: resume
+          path: ${{ runner.temp }}/resume/${{ env.NAME }}.pdf
+          if-no-files-found: error
