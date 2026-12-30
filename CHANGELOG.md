@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+
+### Features
+
+* **wapenshaw:** move wapenshaw.dev here and build it with Astro ([#21](https://github.com/wapenshaw/siddharthabbineni.in/issues/21)) ([5cf6b1f](https://github.com/wapenshaw/siddharthabbineni.in/commit/5cf6b1fdc3061d176e1ded28f156c6dbfdac5a23))
+
 ## [1.1.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.0.1...v1.1.0) (2026-12-23)
 
 
