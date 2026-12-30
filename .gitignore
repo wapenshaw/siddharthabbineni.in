@@ -38,6 +38,9 @@ npm-debug.log*
 # vercel
 .vercel
 
+# branding drafts and notes, kept on this computer only
+/brand/
+
 # session/temp files
 /temp/
 *.tsbuildinfo
