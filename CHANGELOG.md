@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.2.0...v1.3.0) (2026-12-30)
+
+
+### Features
+
+* **portfolio:** show the three real apps in the Garage ([#23](https://github.com/wapenshaw/siddharthabbineni.in/issues/23)) ([8b46e66](https://github.com/wapenshaw/siddharthabbineni.in/commit/8b46e6624b9fc47b3053e84a584fcdd2a6b9c639))
+
+
+### Bug Fixes
+
+* say that Farpane runs on Linux too ([#25](https://github.com/wapenshaw/siddharthabbineni.in/issues/25)) ([110157d](https://github.com/wapenshaw/siddharthabbineni.in/commit/110157d31d6b49c2c255ed3b81950e84f662a1c4))
+
 ## [1.2.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.1.0...v1.2.0) (2026-12-30)
 
 
