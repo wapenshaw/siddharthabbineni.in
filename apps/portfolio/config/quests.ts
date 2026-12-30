@@ -40,7 +40,7 @@ export const projects: Project[] = [
 	{
 		name: 'Farpane',
 		status: 'Coming soon',
-		line: 'Control a Mac from Windows. It uses Screen Sharing, so you install nothing on the Mac.',
+		line: 'Control a Mac from Windows or Linux. It uses Screen Sharing, so you install nothing on the Mac.',
 		stack: ['Rust', 'GPUI'],
 		site: 'https://farpane.wapenshaw.dev',
 		screens: [

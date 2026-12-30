@@ -27,10 +27,10 @@ export const apps: App[] = [
 		id: 'farpane',
 		pictures: 'farpane',
 		name: 'Farpane',
-		short: 'Control your Mac from Windows',
-		line: 'Control your Mac from Windows.',
+		short: 'Control your Mac from Windows or Linux',
+		line: 'Control your Mac from Windows or Linux.',
 		text: 'It uses the Screen Sharing built into macOS, so you install nothing on the Mac.',
-		status: 'Coming soon for Windows 11',
+		status: 'Coming soon for Windows and Linux',
 		url: 'https://farpane.wapenshaw.dev',
 		link: "Go to Farpane's page",
 		weapon:
@@ -38,8 +38,8 @@ export const apps: App[] = [
 		window: "Farpane's window, with a Mac's screens open in it.",
 		search: {
 			description:
-				'Controls a Mac from Windows with the Screen Sharing built into macOS. Coming soon.',
-			systems: 'Windows 11',
+				'Controls a Mac from Windows or Linux with the Screen Sharing built into macOS. Coming soon.',
+			systems: 'Windows, Linux',
 		},
 	},
 	{
