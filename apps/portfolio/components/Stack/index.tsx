@@ -1,19 +1,13 @@
-import { Target, TreeStructure } from '@phosphor-icons/react/ssr'
+import { TreeStructure } from '@phosphor-icons/react/ssr'
 import type { ReactNode } from 'react'
 import {
 	siAnsible,
-	siBluetooth,
-	siClerk,
 	siDotnet,
 	siHtml5,
 	siKubernetes,
-	siNextdotjs,
 	siPython,
 	siReact,
-	siRust,
-	siTauri,
 	siTerraform,
-	siTurso,
 } from 'simple-icons'
 import { legacyIcons } from './legacyIcons'
 import styles from './Stack.module.css'
@@ -24,7 +18,7 @@ const brand = (path: string) => (
 	</svg>
 )
 
-/** The icon for each stack name used in config/experience.ts and config/quests.ts */
+/** The icon for each stack name used in config/experience.ts */
 const ICONS: Record<string, ReactNode> = {
 	'C#': brand(legacyIcons.csharp),
 	'ASP.NET': brand(siDotnet.path),
@@ -45,16 +39,8 @@ const ICONS: Record<string, ReactNode> = {
 	Python: brand(siPython.path),
 	Azure: brand(legacyIcons.azure),
 	AWS: brand(legacyIcons.aws),
-	Rust: brand(siRust.path),
-	'Tauri 2': brand(siTauri.path),
-	'Bluetooth LE': brand(siBluetooth.path),
-	'Next.js': brand(siNextdotjs.path),
-	Turso: brand(siTurso.path),
-	S3: brand(legacyIcons.s3),
-	Clerk: brand(siClerk.path),
-	// No brand marks: a diagram for C4, the onion rings for Clean Architecture
+	// No brand mark: a diagram for C4
 	C4: <TreeStructure weight="fill" aria-hidden="true" />,
-	'Clean Architecture': <Target weight="fill" aria-hidden="true" />,
 }
 
 /** A row of slanted chips, each with its icon */

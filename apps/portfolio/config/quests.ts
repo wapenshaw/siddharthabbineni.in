@@ -1,58 +1,126 @@
+/** Shown under the project cards: every app, on its own site */
+export const APPS_URL = 'https://wapenshaw.dev'
+
 /**
- * Personal projects for the Garage. Most repos are private, so a card links to
- * GitHub only when `repo` is set; otherwise to a post about it, if there is one.
+ * Personal projects for the Garage, top to bottom. The same apps are on
+ * wapenshaw.dev in the same order (apps/wapenshaw/src/data/apps.ts), so change
+ * both.
  */
 export type Project = {
 	name: string
 	status: string
-	/** Shipped projects get the green tab */
+	/** Shipped projects get the green label */
 	shipped?: boolean
 	line: string
 	stack: string[]
+	/** The project's own website */
+	site: string
+	/** owner/name of a public repo; its latest release is added to `status` */
+	repo?: string
 	/** Slug of a post about it on the blog (apps/blog/posts) */
 	post?: string
-	/** The project's own website */
-	site?: string
-	/** owner/name of a public repo; its latest release replaces the version in `status` */
-	repo?: string
-	/** Screenshots in public/, one for each colour mode, both the same size */
-	shot?: {
-		light: string
-		dark: string
-		alt: string
-		width: number
-		height: number
-	}
+	/** The app's front screen, then its other important ones; the card has room for three */
+	screens: Screen[]
+}
+
+export type Screen = {
+	/**
+	 * The whole window, in public/garage. Each picture is there four times:
+	 * `<file>-light.webp` and `<file>-dark.webp`, and both again 640px wide,
+	 * ending in `-640.webp`.
+	 */
+	file: string
+	caption: string
+	/** Size of the large picture */
+	width: number
+	height: number
 }
 
 export const projects: Project[] = [
 	{
+		name: 'Farpane',
+		status: 'Coming soon',
+		line: 'Control a Mac from Windows. It uses Screen Sharing, so you install nothing on the Mac.',
+		stack: ['Rust', 'GPUI'],
+		site: 'https://farpane.wapenshaw.dev',
+		screens: [
+			{
+				file: 'farpane-home',
+				caption: 'Your Macs and their screens',
+				width: 1438,
+				height: 931,
+			},
+			{
+				file: 'farpane-session',
+				caption: 'Connected to a Mac, with the toolbar open',
+				width: 1600,
+				height: 938,
+			},
+			{
+				file: 'farpane-settings',
+				caption: 'Settings for each Mac',
+				width: 1438,
+				height: 931,
+			},
+		],
+	},
+	{
 		name: 'NuPrint',
 		status: 'Shipped',
 		shipped: true,
-		line: 'Print notes, pictures and PDF pages from Windows, macOS or Linux to a pocket Bluetooth thermal printer. No phone app, no pairing, no driver.',
-		stack: ['Rust', 'Tauri 2', 'Bluetooth LE'],
-		post: 'nuprint-printing-without-the-phone-app',
+		line: 'Print notes, pictures and PDFs from a computer to a pocket Bluetooth printer. No phone app.',
+		stack: ['Rust', 'GPUI', 'Bluetooth LE'],
 		site: 'https://nuprint.app',
 		repo: 'wapenshaw/nuprint',
-		shot: {
-			light: '/garage/nuprint-light.png',
-			dark: '/garage/nuprint-dark.png',
-			alt: 'NuPrint on the desktop: what to print on the left, and a preview of the paper as it will come out of the printer',
-			width: 1250,
-			height: 1013,
-		},
+		post: 'nuprint-printing-without-the-phone-app',
+		screens: [
+			{
+				file: 'nuprint-note',
+				caption: 'Write a note and see it on the paper',
+				width: 1582,
+				height: 1241,
+			},
+			{
+				file: 'nuprint-picture',
+				caption: 'Print a picture, shaded for thermal paper',
+				width: 1582,
+				height: 1241,
+			},
+			{
+				file: 'nuprint-settings',
+				caption: 'Pick a theme, a colour and an icon',
+				width: 1582,
+				height: 1241,
+			},
+		],
 	},
 	{
-		name: 'LoftLog',
-		status: 'In progress',
-		line: 'A home’s care in one place: rooms, things, repairs, and the papers that prove it.',
-		stack: ['Next.js', 'Turso', 'S3', 'Clerk'],
-	},
-	{
-		name: 'CardWise',
-		status: 'In progress',
-		line: 'Local-first credit card statement parser and cashback reconciliation.',
-		stack: ['.NET', 'Clean Architecture'],
+		name: 'OCB Inspector',
+		status: 'Shipped',
+		shipped: true,
+		line: 'See what’s inside an MSI overclocking profile, beside the BIOS defaults.',
+		stack: ['Rust', 'Tauri 2'],
+		site: 'https://ocb.wapenshaw.dev',
+		repo: 'wapenshaw/ocb-inspector',
+		screens: [
+			{
+				file: 'ocb-inspect',
+				caption: 'Every saved setting beside its BIOS default',
+				width: 1600,
+				height: 1000,
+			},
+			{
+				file: 'ocb-compare',
+				caption: 'What differs between two profiles',
+				width: 1600,
+				height: 1000,
+			},
+			{
+				file: 'ocb-browse',
+				caption: 'Browse a BIOS without a profile',
+				width: 1600,
+				height: 1000,
+			},
+		],
 	},
 ]

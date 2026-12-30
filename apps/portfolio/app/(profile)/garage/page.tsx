@@ -4,7 +4,7 @@ import { pageMetadata } from 'lib/pageMetadata'
 
 export const metadata = pageMetadata({
 	title: `Garage | ${profile.name}`,
-	description: `Side projects ${profile.name} builds for fun, like NuPrint, LoftLog and CardWise, and the pull requests merged into other people's open source projects.`,
+	description: `Apps ${profile.name} builds for fun: Farpane, NuPrint and OCB Inspector, and the pull requests merged into other people's open source projects.`,
 	path: '/garage',
 })
 

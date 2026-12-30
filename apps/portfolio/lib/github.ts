@@ -1,3 +1,4 @@
+import { projects } from 'config/quests'
 import { cacheLife } from 'next/cache'
 import type { PullRequest } from 'types/github'
 
@@ -20,8 +21,13 @@ interface SearchItem {
 	pull_request?: { merged_at: string | null }
 }
 
+/** Adding my own app to a list is not a contribution to someone's project */
+const isOwnListing = (title: string) =>
+	projects.some((p) => title.includes(p.name))
+
 /**
- * Recent PRs to other people's repos. Closed-unmerged ones are left out.
+ * PRs to other people's repos, newest first. Closed-unmerged ones are left out,
+ * and so are the ones that only list my own apps.
  * Unauthenticated search allows 10 calls a minute, far above one an hour,
  * so GITHUB_TOKEN is optional. A failure is cached for minutes, not hours.
  */
@@ -33,7 +39,7 @@ export async function getUpstreamPullRequests(): Promise<PullRequest[]> {
 	)
 	try {
 		const res = await fetch(
-			`https://api.github.com/search/issues?q=${q}&sort=created&order=desc&per_page=20`,
+			`https://api.github.com/search/issues?q=${q}&sort=created&order=desc&per_page=100`,
 			{ headers: GITHUB_HEADERS }
 		)
 		if (!res.ok) {
@@ -45,7 +51,7 @@ export async function getUpstreamPullRequests(): Promise<PullRequest[]> {
 		cacheLife('hours')
 		return (data.items ?? [])
 			.filter((item) => item.state === 'open' || item.pull_request?.merged_at)
-			.slice(0, 10)
+			.filter((item) => !isOwnListing(item.title))
 			.map((item) => ({
 				repo: item.repository_url.replace('https://api.github.com/repos/', ''),
 				number: item.number,
