@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.3.0...v1.4.0) (2026-12-30)
+
+
+### Features
+
+* **portfolio:** build the resume's PDF from its source ([#28](https://github.com/wapenshaw/siddharthabbineni.in/issues/28)) ([77e0d1d](https://github.com/wapenshaw/siddharthabbineni.in/commit/77e0d1d6adf1731a6229e0e36d3989c4e43016fa))
+
 ## [1.3.0](https://github.com/wapenshaw/siddharthabbineni.in/compare/v1.2.0...v1.3.0) (2026-12-30)
 
 
