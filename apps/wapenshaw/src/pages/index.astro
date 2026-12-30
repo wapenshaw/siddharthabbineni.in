@@ -1,0 +1,22 @@
+---
+import Hall from '../components/Hall.astro'
+import SearchTags from '../components/SearchTags.astro'
+import Weapon from '../components/Weapon.astro'
+import { apps } from '../data/apps'
+import Page from '../layouts/Page.astro'
+
+// The script renames these two for the weapon that is down.
+const [first, second] = [apps[apps.length - 1], apps[1]]
+---
+<Page title="Wapenshaw: apps by Siddharth Abbineni">
+	<SearchTags slot="head" />
+	<Hall />
+	{apps.map((app) => <Weapon app={app} />)}
+	<nav class="belt" aria-label="Apps">
+		<a class="back" href="#hall">Back to the hall</a>
+		<span><a class="prev" href={`#${first.id}`}>{first.name}</a> <a class="next" href={`#${second.id}`}>{second.name}</a></span>
+	</nav>
+	<script>
+		import '../scripts/hall.js'
+	</script>
+</Page>

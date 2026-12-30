@@ -1,0 +1,66 @@
+name: Deploy wapenshaw.dev
+
+# wapenshaw.dev, from apps/wapenshaw: a static page on Cloudflare. The portfolio and the blog
+# have their own workflows and run on Azure.
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - apps/wapenshaw/**
+      - .github/workflows/deploy-wapenshaw.yml
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    # One deploy at a time; a newer one waits rather than cancelling a deploy halfway.
+    concurrency:
+      group: deploy-wapenshaw
+      cancel-in-progress: false
+
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+
+    defaults:
+      run:
+        working-directory: apps/wapenshaw
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/wapenshaw/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build & deploy
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # The page links to files named after their content, so the live page has to name this
+      # build's stylesheet. A deploy takes a moment to reach every Cloudflare location.
+      - name: Check the live page
+        run: |
+          style="$(grep -o '/_astro/[^"]*\.css' dist/index.html | head -1)"
+          for attempt in $(seq 1 12); do
+            if curl -fsS https://wapenshaw.dev/ | grep -qF "$style"; then
+              echo "wapenshaw.dev shows this build"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::wapenshaw.dev does not show this build"
+          exit 1

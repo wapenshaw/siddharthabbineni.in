@@ -1,0 +1,18 @@
+{
+	"name": "wapenshaw",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro build && node serve.mjs",
+		"deploy": "astro build && wrangler deploy"
+	},
+	"devDependencies": {
+		"astro": "7.5.5",
+		"wrangler": "4.171.0"
+	}
+}
