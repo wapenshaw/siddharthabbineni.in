@@ -31,6 +31,7 @@ wapenshaw.dev has its own [README](apps/wapenshaw/README.md).
 | Jobs | `apps/portfolio/config/experience.ts` |
 | Apps in the Garage | `apps/portfolio/config/quests.ts` |
 | Name, tagline and links | `apps/portfolio/config/profile.ts` |
+| Resume | `apps/portfolio/public/SA-Resume.tex`; the deploy builds the PDF from it |
 | Blog posts | `apps/blog/posts/` |
 | Apps on wapenshaw.dev | `apps/wapenshaw/src/data/apps.ts` |
 

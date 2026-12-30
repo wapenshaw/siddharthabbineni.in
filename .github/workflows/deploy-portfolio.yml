@@ -8,11 +8,19 @@ on:
     paths:
       - apps/portfolio/**
       - .github/workflows/deploy-portfolio.yml
+      - .github/workflows/resume.yml
   workflow_dispatch:
 
 jobs:
+  resume:
+    name: Resume
+    permissions:
+      contents: read
+    uses: ./.github/workflows/resume.yml
+
   deploy:
     name: Build & Deploy
+    needs: resume
     runs-on: ubuntu-latest
 
     permissions:
@@ -49,6 +57,13 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Replaces the copy in the repository, which is there for local previews
+      - name: Get the resume's PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: resume
+          path: apps/portfolio/public/files
 
       - name: Build
         run: npm run build
