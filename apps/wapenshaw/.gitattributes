@@ -1,0 +1,2 @@
+# The shell scripts and _headers need Unix line ends on Windows too.
+* text=auto eol=lf

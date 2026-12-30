@@ -1,0 +1,28 @@
+---
+import { apps } from '../data/apps'
+import { picture } from '../data/pictures'
+
+const wall = picture('hall')
+const small = picture('hall-1600')
+---
+<main id="hall">
+	<header>
+		<svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Wapenshaw"><path class="steel" d="M2 6l15 54V22zM32 6l15 54V22z"/><path class="ember" d="M32 6L17 60V22zM62 6L47 60V22z"/></svg>
+		<a href="https://www.siddharthabbineni.in">siddharthabbineni.in</a>
+	</header>
+	<div class="title">
+		<h1>Wapenshaw</h1>
+		<p>In old Scotland, a wapenshaw was a <span class="whole">weapon-show</span>. People gathered and brought their weapons for inspection. I'm Siddharth Abbineni. These are the apps I make.</p>
+	</div>
+	<div class="room" tabindex="-1">
+		<div class="stage">
+			<img class="plate" fetchpriority="high" src={wall.src} srcset={`${small.src} ${small.width}w, ${wall.src} ${wall.width}w`} sizes="200vh" width={wall.width} height={wall.height} alt="">
+			{apps.map((app) => <img class={`lit ${app.id}`} src={picture(`hover-${app.pictures}`).src} alt="" loading="lazy">)}
+			<i class="dim left"></i><i class="dim right"></i>
+			<canvas class="fire left"></canvas><canvas class="fire right"></canvas>
+			<ul>
+				{apps.map((app) => <li><a class={app.id} href={`#${app.id}`}><b>{app.name}</b> <span>{app.short}</span></a></li>)}
+			</ul>
+		</div>
+	</div>
+</main>

@@ -1,0 +1,26 @@
+---
+// An app's section: its weapon, which can be turned, and what the app does.
+import type { App } from '../data/apps'
+import { picture } from '../data/pictures'
+
+interface Props {
+	app: App
+}
+const { app } = Astro.props
+const still = picture(app.pictures)
+const window = picture(`window-${app.pictures}`)
+// 72 views, 12 to a sheet.
+const sheets = [0, 1, 2, 3, 4, 5].map(
+	(i) => picture(`${app.pictures}-${i}`).src
+)
+---
+<section class="app" id={app.id} aria-labelledby={`${app.id}-name`}>
+	<div class="weapon" data-sheets={sheets.join(' ')}><img src={still.src} width={still.width} height={still.height} alt={app.weapon} loading="lazy"></div>
+	<div class="about">
+		<h2 id={`${app.id}-name`}>{app.name}</h2>
+		<p class="line">{app.line}</p>
+		<p>{app.text}</p>
+		<p class="go">{app.status && <><strong>{app.status}</strong>{' '}</>}<a href={app.url}>{app.link}</a></p>
+		<img class="window" src={window.src} width={window.width} height={window.height} alt={app.window} loading="lazy">
+	</div>
+</section>

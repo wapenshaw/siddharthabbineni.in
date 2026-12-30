@@ -1,0 +1,10 @@
+dist/
+.astro/
+.wrangler/
+# The 3D scene's textures, renders and Blender's Python package: art/render.sh makes them again.
+art/tex/
+art/renders/
+.venv/
+# The repository ignores .txt files, but these are part of the site.
+!public/robots.txt
+!public/fonts/*.txt
