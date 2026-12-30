@@ -110,7 +110,12 @@ export default function Navigator() {
 		let idle: ReturnType<typeof setTimeout> | undefined
 
 		const onWheel = (e: WheelEvent) => {
-			if (!desktop.matches || e.ctrlKey || insideScroller(e.target)) {
+			if (
+				!desktop.matches ||
+				e.ctrlKey ||
+				document.querySelector('dialog[open]') ||
+				insideScroller(e.target)
+			) {
 				return
 			}
 			clearTimeout(idle)

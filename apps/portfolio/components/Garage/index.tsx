@@ -1,8 +1,7 @@
 import { GithubLogo, Globe, PenNib } from '@phosphor-icons/react/ssr'
-import Stack from 'components/Stack'
 import tower from 'components/Tower.module.css'
 import { profile } from 'config/profile'
-import { projects } from 'config/quests'
+import { APPS_URL, type Project, projects } from 'config/quests'
 import { blogPostUrl } from 'lib/blog'
 import {
 	GITHUB_USER,
@@ -10,6 +9,7 @@ import {
 	getUpstreamPullRequests,
 } from 'lib/github'
 import styles from './Garage.module.css'
+import Screens from './Screens'
 
 const prDate = new Intl.DateTimeFormat('en-GB', {
 	day: 'numeric',
@@ -26,7 +26,7 @@ const ALL_PRS = `https://github.com/search?type=pullrequests&q=${encodeURICompon
 )}`
 
 /**
- * Projects as cards, the newest one biggest; PRs to other people's repos as a
+ * Projects as three equal cards; PRs to other people's repos as a
  * timing tower, newest first. Open ones are "under review", like an incident
  * the stewards haven't ruled on yet.
  */
@@ -39,10 +39,6 @@ export default async function Garage() {
 	])
 	const merged = prs.filter((p) => p.state === 'merged').length
 	const open = prs.length - merged
-	const [lead, ...rest] = projects.map((p, i) => ({
-		...p,
-		status: releases[i] ? `${p.status}, ${releases[i]}` : p.status,
-	}))
 
 	return (
 		<main className={styles.garage} aria-labelledby="garage-title">
@@ -50,15 +46,23 @@ export default async function Garage() {
 				Garage
 			</h2>
 			<div className={styles.cards}>
-				{lead && <ProjectCard project={lead} big />}
-				<div className={styles.row}>
-					{rest.map((p) => (
-						<ProjectCard key={p.name} project={p} />
-					))}
-				</div>
+				{projects.map((p, i) => (
+					<ProjectCard key={p.name} project={p} release={releases[i]} />
+				))}
+				<a
+					className={styles.all}
+					href={APPS_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					See them all at {new URL(APPS_URL).host}
+				</a>
 			</div>
 
-			<aside className={tower.tower} aria-labelledby="prs-title">
+			<aside
+				className={`${tower.tower} ${styles.prs}`}
+				aria-labelledby="prs-title"
+			>
 				<div className={tower.head}>
 					<h3 id="prs-title">Open source contributions</h3>
 					<span>
@@ -129,77 +133,55 @@ export default async function Garage() {
 
 function ProjectCard({
 	project,
-	big = false,
+	release,
 }: {
-	project: (typeof projects)[number]
-	big?: boolean
+	project: Project
+	release: string | null | undefined
 }) {
 	return (
-		<article className={`panel ${styles.card} ${big ? styles.big : ''}`}>
-			<span
-				className={`tab slr ${project.shipped ? '' : styles.quietTab}`}
-				data-colour={project.shipped ? 'green' : undefined}
-			>
-				{project.status}
-			</span>
-			<div className={`${styles.body} ${project.shot ? styles.withShot : ''}`}>
-				<h3 className={styles.name}>{project.name}</h3>
-				<p className={styles.line}>{project.line}</p>
-				<div className={styles.kit}>
-					<Stack items={project.stack} />
-					<div className={styles.links}>
-						{project.site && (
-							<a
-								className="btn btn-carbon sl"
-								href={project.site}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<Globe weight="bold" aria-hidden="true" />
-								{new URL(project.site).host}
-							</a>
-						)}
-						{project.repo && (
-							<a
-								className="btn sl"
-								href={`https://github.com/${project.repo}`}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<GithubLogo weight="bold" aria-hidden="true" />
-								Source
-							</a>
-						)}
-						{project.post && (
-							<a
-								className={`btn sl ${project.site ? '' : 'btn-carbon'}`}
-								href={blogPostUrl(project.post)}
-							>
-								<PenNib weight="bold" aria-hidden="true" />
-								How I built it
-							</a>
-						)}
-					</div>
+		<article className={`panel ${styles.card}`}>
+			<div className={styles.body}>
+				<div className={styles.title}>
+					<h3>{project.name}</h3>
+					<span
+						className={`sl ${styles.status}`}
+						data-colour={project.shipped ? 'green' : undefined}
+					>
+						{release ? `${project.status}, ${release}` : project.status}
+					</span>
 				</div>
-				{project.shot && (
-					<figure className={styles.shot}>
-						<img
-							className={styles.light}
-							src={project.shot.light}
-							alt={project.shot.alt}
-							width={project.shot.width}
-							height={project.shot.height}
-						/>
-						<img
-							className={styles.dark}
-							src={project.shot.dark}
-							alt={project.shot.alt}
-							width={project.shot.width}
-							height={project.shot.height}
-						/>
-					</figure>
-				)}
+				<p className={styles.line}>{project.line}</p>
+				<p className={styles.stack}>{project.stack.join(', ')}</p>
+				<div className={styles.links}>
+					<a
+						className="btn btn-carbon sl"
+						href={project.site}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Globe weight="bold" aria-hidden="true" />
+						{new URL(project.site).host}
+					</a>
+					{project.repo && (
+						<a
+							className="btn sl"
+							href={`https://github.com/${project.repo}`}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<GithubLogo weight="bold" aria-hidden="true" />
+							Source
+						</a>
+					)}
+					{project.post && (
+						<a className="btn sl" href={blogPostUrl(project.post)}>
+							<PenNib weight="bold" aria-hidden="true" />
+							How I built it
+						</a>
+					)}
+				</div>
 			</div>
+			<Screens app={project.name} screens={project.screens} />
 		</article>
 	)
 }
